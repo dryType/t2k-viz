@@ -806,8 +806,15 @@
         { label: "AMR busy", color: "var(--otherk)" },
       ]),
       { label: "AMR idle", color: "var(--surface)", cls: "hollow" },
-      { grp: showTrips ? "drag the zoom strip to move · double-click to reset" : "drag the zoom strip to zoom in (≤ 3 h shows each AMR trip)" },
+      ...(state.v1zoom ? [] : [{ grp: "drag the zoom strip to zoom in (≤ 3 h shows each AMR trip)" }]),
     ]);
+    // zoomed in: a button to go back to the whole shift (double-clicking the strip does the same)
+    if (state.v1zoom) {
+      const b = el("button", "reset-zoom", "Reset zoom");
+      b.type = "button";
+      b.addEventListener("click", () => { state.v1zoom = null; renderStations(); });
+      document.getElementById("legend-stations").append(b);
+    }
   }
   legend("legend-v3", [
     ...d3.range(D.n_stations).map((s) => ({ label: `At ${st(s)}`, color: `var(--s${s + 1})` })),
