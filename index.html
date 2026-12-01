@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tote-Kit Dispatch Trace</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>Tote-Kit Dispatch Trace</h1>
+    <p class="sub" id="run-desc"></p>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<nav class="controls" aria-label="View controls">
+  <label class="check"><input type="checkbox" id="late-only"> Highlight late kits</label>
+</nav>
+
+<main class="stack">
+  <section class="card" id="v1">
+    <div class="card-head">
+      <h2><span class="tag">V1</span> Kitting overview</h2>
+      <div class="legend" id="legend-v1"></div>
+    </div>
+    <div id="overview"></div>
+    <div class="legend sub-legend" id="legend-stations"></div>
+    <div id="stations"></div>
+  </section>
+
+  <div class="pair">
+    <section class="card" id="v2">
+      <div class="card-head">
+        <h2><span class="tag">V2</span> <span id="v2-title">Kit progress</span></h2>
+        <div class="legend" id="legend-v2"></div>
+      </div>
+      <div id="progress"></div>
+    </section>
+    <section class="card" id="v3">
+      <div class="card-head">
+        <h2><span class="tag">V3</span> Totes that fed this kit</h2>
+        <div class="legend" id="legend-v3"></div>
+      </div>
+      <div id="journeys"></div>
+      <div class="legend sub-legend" id="legend-spots"></div>
+      <div id="spots"></div>
+    </section>
+  </div>
+</main>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
